@@ -29,3 +29,23 @@ jobs:
         run: |
             ruff check app.py
             ansible-lint remediate_nginx.yml
+
+  build-and-scan:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t self-healing-webhook:${{ github.sha }} .
+
+      - name: Run Trivy vulnerability scanner
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasecurity/trivy:latest image \
+            --exit-code 1 \
+            --ignore-unfixed \
+            --severity CRITICAL,HIGH \
+            self-healing-webhook:${{ github.sha }}
