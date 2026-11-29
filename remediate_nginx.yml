@@ -8,7 +8,7 @@
         api_version: apps/v1
         kind: Deployment
         name: web-deployment
-        namespace: web-prod 
+        namespace: web-prod
         replicas: 3
       register: scale_result
 
