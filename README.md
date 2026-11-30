@@ -1,3 +1,4 @@
+![CI/CD Pipeline](https://github.com/Mordix99/self-healing-infra/actions/workflows/ci-cd.yml/badge.svg)
 # Self-Healing Infrastructure (Kubernetes + Prometheus + Ansible)
 
 Zautomatyzowany system typu **self-healing** dla klastra Kubernetes. Rozwiązanie wykrywa awarie wdrożeń za pomocą stosu Prometheus + Alertmanager i automatycznie przywraca klaster do pożądanego stanu przy użyciu webhooka napisanego w Pythonie (Flask) oraz idempotentnych playbooków Ansible.
