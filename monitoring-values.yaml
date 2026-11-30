@@ -20,5 +20,5 @@ alertmanager:
       - name: 'null'
       - name: 'flask-webhook'
         webhook_configs:
-          - url: 'http://host.docker.internal:5000/alert'
+          - url: 'http://self-healing-webhook-service.web-prod.svc.cluster.local:5000/alert'
             send_resolved: true
