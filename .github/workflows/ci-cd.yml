@@ -49,8 +49,8 @@ jobs:
             --ignore-unfixed \
             --severity CRITICAL \
             self-healing-webhook:${{ github.sha }}
-    publish:
-      neeeds: build-and-scan
+  publish:
+      needs: build-and-scan
       if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       runs-on: ubuntu-latest
       permissions:
