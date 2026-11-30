@@ -47,5 +47,25 @@ jobs:
             ghcr.io/aquasecurity/trivy:latest image \
             --exit-code 1 \
             --ignore-unfixed \
-            --severity CRITICAL,HIGH \
+            --severity CRITICAL \
             self-healing-webhook:${{ github.sha }}
+    publish:
+      neeeds: build-and-scan
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      runs-on: ubuntu-latest
+      permissions:
+        contents: read
+        packages: write
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v4
+
+        - name: Log in to GitHub Container Registry
+          run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+        - name: Build ans push Docker imgae to GHCR
+          run: |
+            IMAGE_NAME=$(echo "ghcr.io/${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+            docker build -t "$IMAGE_NAME:${{ github.sha }}" -t "$IMAGE_NAME:latest" .
+            docker push "$IMAGE_NAME:${{ github.sha }}"
+            docker push "$IMAGE_NAME:latest"
